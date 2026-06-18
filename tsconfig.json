@@ -1,0 +1,41 @@
+{
+  "compilerOptions": {
+    // Исходники лежат в src/, результат компиляции попадает в dist/
+    "rootDir": "./src",
+    "outDir": "./dist",
+
+    // Говорит SDK использовать ESM (import/export). nodenext = современный Node.js стиль
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    // Код компилируется под современный JS (esnext)
+    "target": "esnext",
+    // Доступные API: современный JS + браузерные (DOM)
+    "lib": ["esnext", "dom"],
+
+    // Генерировать sourcemaps (помогает дебажить) + декларации типов для пользователей SDK
+    "sourceMap": true,
+    "declaration": true,
+    "declarationMap": true,
+
+    // Включить все строгие проверки TypeScript
+    "strict": true,
+    // Запрещает доступ по индексу без проверки на undefined: arr[i] → arr[i]! или проверка
+    "noUncheckedIndexedAccess": true,
+
+    // Поддержка JSX (React.createElement) — нужно, потому что Resource использует ReactNode
+    "jsx": "react-jsx",
+    // Требует явно писать import type для типов и export type для type-реэкспортов
+    "verbatimModuleSyntax": true,
+    // Каждый файл — отдельный модуль (нужно для сборщиков)
+    "isolatedModules": true,
+    // Запрещает неиспользуемые import ... side effect
+    "noUncheckedSideEffectImports": true,
+    // Все файлы считаются модулями (force)
+    "moduleDetection": "force",
+    // Не проверять типы в node_modules (ускоряет компиляцию)
+    "skipLibCheck": true
+  },
+  // Компилировать всё что лежит в src/ (кроме cli/ — это plain JS, его tsc не трогает)
+  "include": ["src"],
+  "exclude": ["src/cli"]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "{{pluginId}}",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "mai build",
+    "dev": "mai dev"
+  },
+  "dependencies": {
+    "mai-sdk": "file:../sdk"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "typescript": "^6.0.3"
+  }
+}

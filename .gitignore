@@ -1,0 +1,7 @@
+
+node_modules
+.vscode
+dist/
+
+# Просто мысли
+sdk/для разработки.md

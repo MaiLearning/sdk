@@ -1,0 +1,10 @@
+{
+  "id": "{{pluginId}}",
+  "name": "{{pluginName}}",
+  "version": "0.1.0",
+  "sdkVersion": "^1.0.0",
+  "main": "dist/index.js",
+  "description": "",
+  "author": "",
+  "resources": []
+}

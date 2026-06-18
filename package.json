@@ -1,0 +1,54 @@
+{
+  "name": "mai-sdk",
+  "version": "1.0.0",
+
+  "//": "type=module — ES Module формат (import/export). Без этого Node.js не поймёт export/import в .js файлах",
+  "type": "module",
+
+  "//": "main — точка входа для Node.js (require). Указывает на скомпилированный JS-файл",
+  "main": "dist/index.js",
+
+  "//": "types — подсказка TypeScript где искать декларации типов (.d.ts)",
+  "types": "dist/index.d.ts",
+
+  "//": "exports — современный аналог main. Разделяет точку входа для типов и JS-кода",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+
+  "//": "bin — делает команду mai доступной после yarn global add или yarn install (через node_modules/.bin)",
+  "bin": {
+    "mai": "./src/cli/mai.js"
+  },
+
+  "//": "files — какие файлы попадут в npm при публикации. dist (библиотека), src/cli (CLI + шаблон)",
+  "files": [
+    "dist",
+    "src/cli"
+  ],
+
+  "license": "MIT",
+
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch"
+  },
+
+  "//": "esbuild — нужен CLI для команд mai build / mai dev. Это runtime-зависимость SDK",
+  "dependencies": {
+    "esbuild": "^0.25.0"
+  },
+
+  "//": "peerDependencies — Resource использует ReactNode. Но SDK не тащит React сам — говорит 'убедитесь что React ^19 есть у вас'",
+  "peerDependencies": {
+    "react": "^19.0.0"
+  },
+
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "typescript": "^6.0.3"
+  }
+}
